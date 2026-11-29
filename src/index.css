@@ -569,6 +569,128 @@ img { max-width: 100%; display: block; }
   object-position: center 42%;
   background: #f3e6c8;
 }
+.sand-bleed.is-tech {
+  background: #04101c;
+}
+.sand-bleed.is-tech .bleed-bg {
+  object-fit: cover;
+  object-position: center;
+  background: #04101c;
+}
+.sand-bleed.is-tech .bleed-bg.is-region { transform: none; }
+.sand-bleed.is-tech .bleed-wash,
+.sand-bleed.is-tech .sand-wash-bright {
+  background: linear-gradient(90deg, rgba(3, 12, 28, 0.72) 0%, rgba(3, 12, 28, 0.15) 18%, transparent 32%, transparent 68%, rgba(3, 12, 28, 0.15) 82%, rgba(3, 12, 28, 0.72) 100%);
+}
+.sand-bleed.is-tech .glass-card {
+  color: #d7e9ff;
+  border: 1px solid rgba(120, 190, 255, 0.38);
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(40, 130, 230, 0.28), transparent 52%),
+    linear-gradient(165deg, rgba(8, 28, 58, 0.78), rgba(5, 16, 36, 0.62));
+  box-shadow: 0 12px 28px rgba(0, 8, 24, 0.35), inset 0 1px 0 rgba(170, 220, 255, 0.28);
+}
+.sand-bleed.is-tech .glass-card::before {
+  background: linear-gradient(125deg, rgba(150, 210, 255, 0.16), transparent 42%);
+}
+.sand-bleed.is-tech .glass-card h3,
+.sand-bleed.is-tech .bleed-side.viz-panel .glass-card h3 {
+  color: #f2f8ff;
+  text-shadow: none;
+}
+.sand-bleed.is-tech .glass-kicker,
+.sand-bleed.is-tech .bleed-side.viz-panel .glass-kicker {
+  color: #7ec8ff;
+}
+.sand-bleed.is-tech .viz-lead,
+.sand-bleed.is-tech .viz-note,
+.sand-bleed.is-tech .viz-miss,
+.sand-bleed.is-tech .mutual-line,
+.sand-bleed.is-tech .mutual-note,
+.sand-bleed.is-tech .mutual-copy,
+.sand-bleed.is-tech .glass-kpi-row span,
+.sand-bleed.is-tech .viz-tile span,
+.sand-bleed.is-tech .viz-hbar-lab,
+.sand-bleed.is-tech .rev-fact span,
+.sand-bleed.is-tech .rev-fact em,
+.sand-bleed.is-tech .rev-table span {
+  color: #c5ddf5;
+}
+.sand-bleed.is-tech .glass-kpi-row strong,
+.sand-bleed.is-tech .viz-tile strong,
+.sand-bleed.is-tech .level-btns strong,
+.sand-bleed.is-tech .rev-fact strong,
+.sand-bleed.is-tech .glass-kpi-row em {
+  color: #7ee0ff;
+}
+.sand-bleed.is-tech .glass-kpi-row > div,
+.sand-bleed.is-tech .viz-tile,
+.sand-bleed.is-tech .port-grid span,
+.sand-bleed.is-tech .cap-pill,
+.sand-bleed.is-tech .rev-fact,
+.sand-bleed.is-tech .level-btns button,
+.sand-bleed.is-tech .glass-btns button,
+.sand-bleed.is-tech .spec-switches button {
+  background: rgba(6, 24, 48, 0.55);
+  border-color: rgba(120, 190, 255, 0.32);
+  color: #e7f3ff;
+}
+.sand-bleed.is-tech .level-btns button.is-on,
+.sand-bleed.is-tech .glass-btns button.is-on,
+.sand-bleed.is-tech .spec-switches button.is-on,
+.sand-bleed.is-tech .level-btns button.is-on strong,
+.sand-bleed.is-tech .spec-switches button.is-on em {
+  background: linear-gradient(90deg, #1478d4, #2ec4e6);
+  color: #fff;
+  border-color: transparent;
+}
+.sand-bleed.is-tech .viz-cta,
+.sand-bleed.is-tech .bleed-tabs button.is-on {
+  background: linear-gradient(180deg, #2aa4ea, #1464c4);
+  color: #fff;
+}
+.sand-bleed.is-tech .viz-cta.ghost,
+.sand-bleed.is-tech .bleed-tabs button {
+  background: rgba(8, 28, 56, 0.72);
+  color: #d7e9ff;
+  border: 1px solid rgba(120, 190, 255, 0.35);
+}
+.sand-bleed.is-tech .rev-table b,
+.sand-bleed.is-tech .rev-table strong {
+  color: #d7e9ff;
+  background: rgba(8, 28, 56, 0.45);
+}
+.sand-bleed.is-tech .rev-table b.is-on,
+.sand-bleed.is-tech .rev-table strong.is-on {
+  color: #fff;
+  background: linear-gradient(180deg, #2aa4ea, #1464c4);
+}
+.sand-bleed.is-tech .sand-dot,
+.sand-bleed.is-tech .help-pin {
+  background: #3ec8ff;
+  box-shadow: 0 0 0 3px rgba(62, 200, 255, 0.28), 0 0 10px rgba(62, 200, 255, 0.7);
+}
+.sand-bleed.is-tech .sand-dot.hub { background: #fff; }
+.sand-bleed.is-tech .rad-arc-base { stroke: rgba(80, 190, 255, 0.35); }
+.sand-bleed.is-tech .rad-arc-flow.tail { stroke: rgba(120, 220, 255, 0.45); }
+.sand-bleed.is-tech .rad-arc-flow.head { stroke: #fff; }
+.sand-bleed.is-tech .ripple-ring { border-color: rgba(80, 200, 255, 0.55); }
+.sand-bleed.is-tech .county-pop,
+.sand-bleed.is-tech .map-pin span,
+.sand-bleed.is-tech .map-pin em {
+  background: rgba(6, 22, 44, 0.92);
+  color: #e7f3ff;
+  border-color: rgba(120, 190, 255, 0.45);
+}
+.sand-bleed.is-tech .county-pop strong,
+.sand-bleed.is-tech .map-pin em { color: #7ee0ff; }
+.sand-bleed.is-tech .help-pin em { color: #e7f3ff; text-shadow: 0 0 4px #04101c, 0 0 4px #04101c; }
+.sand-bleed.is-tech .nation-tag {
+  background: rgba(6, 22, 44, 0.88);
+  color: #e7f3ff;
+  border-color: rgba(120, 190, 255, 0.45);
+}
+.sand-bleed.is-tech .nation-flow { stroke: #7ee0ff; }
 .sand-bleed .bleed-bg.is-region {
   transform: scale(0.76);
   transform-origin: 50% 46%;

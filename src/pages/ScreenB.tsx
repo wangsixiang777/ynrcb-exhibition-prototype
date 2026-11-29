@@ -258,10 +258,10 @@ export function ScreenB() {
 
   return (
     <Stage tone="viz">
-      <div className={`bleed sand-bleed is-bright${cosmosOn ? ' cosmos-on' : ''}`}>
+      <div className={`bleed sand-bleed is-tech${cosmosOn ? ' cosmos-on' : ''}`}>
         <img
-          className={`bleed-bg${cosmosPhase === 'intro' ? ' is-far' : ''}${cosmosPhase === 'zoom' ? ' is-arrive' : ''}${mod === 'overseas' && cosmosPhase === 'done' ? ' is-region' : ''}`}
-          src={`${base}maps/yunnan-map-official.png`}
+          className={`bleed-bg${cosmosPhase === 'intro' ? ' is-far' : ''}${cosmosPhase === 'zoom' ? ' is-arrive' : ''}`}
+          src={`${base}maps/yunnan-particle.png`}
           alt=""
         />
         <div className="bleed-wash sand-wash-bright" />
@@ -434,7 +434,7 @@ export function ScreenB() {
               <svg className="nation-arrows" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <defs>
                   <marker id="nationHead" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
-                    <path d="M0,0 L5,2.5 L0,5 Z" fill="#c4161c" />
+                    <path d="M0,0 L5,2.5 L0,5 Z" fill="#7ee0ff" />
                   </marker>
                 </defs>
                 {peerId === 'api' ? (
