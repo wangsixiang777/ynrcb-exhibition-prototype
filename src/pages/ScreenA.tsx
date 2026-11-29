@@ -31,7 +31,7 @@ export function ScreenA() {
 
   return (
     <Stage tone="viz">
-      <div className="bleed hall-bleed">
+      <div className="bleed hall-bleed is-tech">
         <img className="bleed-bg" src={`${base}hall/exhibition-hall.jpg`} alt="" />
         <div className="bleed-wash is-soft" />
         <div className="hall-board">

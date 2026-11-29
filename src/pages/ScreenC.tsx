@@ -11,8 +11,8 @@ export function ScreenC() {
 
   return (
     <Stage tone="viz">
-      <div className="bleed sand-bleed is-bright">
-        <img className="bleed-bg" src={`${base}maps/yunnan-map-official.png`} alt="" />
+      <div className="bleed sand-bleed is-tech">
+        <img className="bleed-bg" src={`${base}maps/yunnan-particle.png`} alt="" />
         <div className="bleed-wash sand-wash-bright" />
         <div className="sand-stage">
           {pos.pins.map((pin) => (
