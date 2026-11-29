@@ -578,11 +578,15 @@ img { max-width: 100%; display: block; }
 }
 .hall-product strong { font-size: 16px; line-height: 1.2; color: #b32600; }
 .hall-product i { font-style: normal; font-size: 11px; line-height: 1.3; color: #6b3a14; }
+.starfield {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
 .hall-bleed.is-tech .bleed-wash.is-soft {
-  background:
-    radial-gradient(50% 40% at 85% 0%, rgba(255, 90, 170, 0.22), transparent 55%),
-    radial-gradient(40% 40% at 0% 100%, rgba(120, 70, 220, 0.24), transparent 50%),
-    linear-gradient(180deg, rgba(5, 14, 32, 0.45), rgba(5, 12, 28, 0.62));
+  background: linear-gradient(90deg, rgba(5, 10, 24, 0.28), transparent 16%, transparent 84%, rgba(5, 10, 24, 0.28));
 }
 .hall-bleed.is-tech .hall-head span { color: #c9b4ff; }
 .hall-bleed.is-tech .hall-head h2 { color: #f4f8ff; }

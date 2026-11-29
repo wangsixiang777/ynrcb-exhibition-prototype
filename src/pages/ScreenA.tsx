@@ -1,5 +1,80 @@
+import { useEffect, useRef } from 'react'
 import { Stage } from '../components/Stage'
 import { depositPanels, wealthProducts } from '../data/content'
+
+function Starfield() {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const canvas = ref.current
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !ctx) return
+    const stars = Array.from({ length: 340 }, () => ({
+      x: Math.random() * 2 - 1,
+      y: Math.random() * 2 - 1,
+      z: Math.random(),
+      hue: Math.random(),
+    }))
+    let raf = 0
+    const fit = () => {
+      const parent = canvas.parentElement
+      if (!parent) return
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      canvas.width = Math.max(1, parent.clientWidth * dpr)
+      canvas.height = Math.max(1, parent.clientHeight * dpr)
+    }
+    fit()
+    const observer = new ResizeObserver(fit)
+    if (canvas.parentElement) observer.observe(canvas.parentElement)
+    const draw = () => {
+      const w = canvas.width
+      const h = canvas.height
+      ctx.fillStyle = '#050814'
+      ctx.fillRect(0, 0, w, h)
+      const nebula = ctx.createRadialGradient(w * 0.78, h * 0.12, 0, w * 0.78, h * 0.12, w * 0.42)
+      nebula.addColorStop(0, 'rgba(168, 72, 220, 0.28)')
+      nebula.addColorStop(1, 'rgba(168, 72, 220, 0)')
+      ctx.fillStyle = nebula
+      ctx.fillRect(0, 0, w, h)
+      const pink = ctx.createRadialGradient(w * 0.12, h * 0.86, 0, w * 0.12, h * 0.86, w * 0.32)
+      pink.addColorStop(0, 'rgba(255, 96, 168, 0.16)')
+      pink.addColorStop(1, 'rgba(255, 96, 168, 0)')
+      ctx.fillStyle = pink
+      ctx.fillRect(0, 0, w, h)
+      const cx = w / 2
+      const cy = h / 2
+      for (const star of stars) {
+        star.z -= 0.0035
+        if (star.z <= 0.02) {
+          star.x = Math.random() * 2 - 1
+          star.y = Math.random() * 2 - 1
+          star.z = 1
+          star.hue = Math.random()
+        }
+        const scale = 0.9 / star.z
+        const px = cx + star.x * scale * cx
+        const py = cy + star.y * scale * cy
+        if (px < -20 || py < -20 || px > w + 20 || py > h + 20) continue
+        const radius = Math.max(0.7, (1 - star.z) * 3.4)
+        const alpha = 0.25 + (1 - star.z) * 0.75
+        ctx.beginPath()
+        ctx.fillStyle = star.hue > 0.93
+          ? `rgba(255, 150, 205, ${alpha})`
+          : star.hue > 0.84
+            ? `rgba(186, 140, 255, ${alpha})`
+            : `rgba(226, 242, 255, ${alpha})`
+        ctx.arc(px, py, radius, 0, Math.PI * 2)
+        ctx.fill()
+      }
+      raf = requestAnimationFrame(draw)
+    }
+    raf = requestAnimationFrame(draw)
+    return () => {
+      cancelAnimationFrame(raf)
+      observer.disconnect()
+    }
+  }, [])
+  return <canvas ref={ref} className="starfield" aria-hidden />
+}
 
 const insure = '保障本息合计50万元以内全额偿付'
 
@@ -26,13 +101,12 @@ function RateTable({ title, rows }: { title: string; rows: { term: string; rate:
 }
 
 export function ScreenA() {
-  const base = import.meta.env.BASE_URL
   const [demand, term, agreement, notice, structured] = depositPanels
 
   return (
     <Stage tone="viz">
       <div className="bleed hall-bleed is-tech">
-        <img className="bleed-bg" src={`${base}hall/exhibition-hall.jpg`} alt="" />
+        <Starfield />
         <div className="bleed-wash is-soft" />
         <div className="hall-board">
           <header className="hall-head">
