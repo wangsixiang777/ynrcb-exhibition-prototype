@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Stage } from '../components/Stage'
 import { smilePeople } from '../data/content'
 import glyphPoints from '../data/glyphPoints.json'
+import galaxyBackground from '../assets/smile-wall-galaxy.png'
 
 const points = glyphPoints as [number, number][]
 const FLOAT_MS = 8000
@@ -30,7 +31,7 @@ export function ScreenSmile() {
 
   return (
     <Stage tone="viz">
-      <div className="magic-wall">
+      <div className="magic-wall" style={{ backgroundImage: `url("${galaxyBackground}")`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <div className={formed ? 'mosaic formed' : 'mosaic'} aria-label={formed ? '员工照片组成云南农商银行六字' : '66 张员工照片漂浮'}>
           {points.map(([x, y], r) => {
             const person = smilePeople[r % smilePeople.length]
